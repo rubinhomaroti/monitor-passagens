@@ -8,9 +8,9 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
   return { ground, well, ink, gray, accent, muted, t, second: (s, font = 15, o = {}) => t(s, font, "regular", { color: gray, ...o }),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, ...FULL } }; };
 const P = (light, dark) => ({ light, dark });
-const COBALT = P("#046A38", "#6CCB8F"), GOLD = P("#B8860B", "#E2C25A"), RED = P("#C8201A", "#FF7A6E");
-const TILE = P("#046A38", "#0B7A44"), TILE2 = P("#C8201A", "#B5261E"), PALE = P("#F2D06B", "#F2D06B");
-const { t, second, muted, root } = system({ ground: P("#FFFBF2", "#11201A"), ink: P("#14241B", "#F3EFE4"), gray: P("#14241BB3", "#F3EFE4B3"), muted: P("#14241B9E", "#F3EFE48C"), accent: COBALT, well: P("#EFE7D3", "#20332A") });
+const COBALT = P("#B5121B", "#FF7A6E"), GREEN = P("#046A38", "#3FAE6E"), GOLD = P("#D4A000", "#FFD24D"), RED = P("#DA291C", "#E8473B");
+const FGREEN = P("#046A38", "#0B7A44"), FRED = P("#DA291C", "#C8261B"), FGOLD = P("#FFD100", "#FFD100"), SHIELD = P("#FFFFFF", "#FFFFFF");
+const { t, second, muted, root } = system({ ground: P("#FFFBF2", "#1B1715"), ink: P("#2A1A14", "#F6EFE6"), gray: P("#2A1A14B3", "#F6EFE6B3"), muted: P("#2A1A149E", "#F6EFE68C"), accent: COBALT, well: P("#F3E7D9", "#2B2320") });
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 
 const money = v => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(Math.round(v));
@@ -18,9 +18,11 @@ const ddmm = d => (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.sli
 const zone = v => (v <= TARGET ? "Barato" : v <= MID ? "Na média" : "Acima do esperado");
 const gapLine = v => (v <= TARGET ? "R$ " + money(TARGET - v) + " abaixo do alvo" : "R$ " + money(v - TARGET) + " acima do alvo");
 
-// O motivo: uma faixa de azulejos azuis, cada um com um losango claro.
-const tile = (s, i) => ZStack({ width: s, height: s }, Rectangle({ fill: i % 2 ? TILE2 : TILE }), Path({ d: [["M", 0.5, 0.14], ["L", 0.86, 0.5], ["L", 0.5, 0.86], ["L", 0.14, 0.5], ["Z"]], fill: PALE, width: s, height: s }));
-const band = (W, h) => { const n = Math.max(1, Math.round(W / h)), s = W / n; return HStack({ spacing: 0, width: W, height: s, label: "Azulejos" }, Array.from({ length: n }, (_, i) => tile(s, i))); };
+// O motivo: uma faixa como a bandeira de Portugal, 2/5 verde e 3/5 vermelho, com um filete dourado embaixo.
+const band = (W, h) => { const n = Math.max(1, Math.round(W / h)), s = W / n, g = Math.round(W * 0.4), k = 3;
+  return VStack({ spacing: 0, width: W, height: s, label: "Bandeira de Portugal" },
+    HStack({ spacing: 0, width: W, height: s - k }, Rectangle({ fill: FGREEN, width: g, height: s - k }), Rectangle({ fill: FRED, width: W - g, height: s - k })),
+    Rectangle({ fill: FGOLD, width: W, height: k })); };
 
 // A régua de preço: barato, na média, acima, com o ponto do preço de hoje.
 const scale = (v, w, labels) => {
@@ -28,8 +30,8 @@ const scale = (v, w, labels) => {
   const a = x(TARGET), b = x(MID) - x(TARGET), c = w - x(MID), dot = 16, px = Math.min(Math.max(x(v) - dot / 2, 0), w - dot);
   return VStack({ align: "leading", spacing: 4, width: w },
     ZStack({ align: "leading", width: w, height: dot },
-      HStack({ spacing: 2, height: 10, width: w }, Capsule({ fill: COBALT, width: a - 2, height: 10 }), Capsule({ fill: GOLD, width: b - 2, height: 10 }), Capsule({ fill: RED, width: c, height: 10 })),
-      Circle({ fill: P("#14241B", "#F3EFE4"), width: dot, height: dot, offset: { x: px, y: 0 }, accentable: true, label: v <= TARGET ? "Preço de hoje: barato" : v <= MID ? "Preço de hoje: na média" : "Preço de hoje: acima do esperado" })),
+      HStack({ spacing: 2, height: 10, width: w }, Capsule({ fill: GREEN, width: a - 2, height: 10 }), Capsule({ fill: GOLD, width: b - 2, height: 10 }), Capsule({ fill: RED, width: c, height: 10 })),
+      Circle({ fill: P("#2A1A14", "#F6EFE6"), width: dot, height: dot, offset: { x: px, y: 0 }, accentable: true, label: v <= TARGET ? "Preço de hoje: barato" : v <= MID ? "Preço de hoje: na média" : "Preço de hoje: acima do esperado" })),
     labels ? HStack({ spacing: 0, width: w }, second("Barato", 13, { width: a, frameAlign: "leading" }), second("Na média", 13, { width: b, frameAlign: "leading" }), second("Acima", 13, { width: c, frameAlign: "trailing" })) : null);
 };
 
