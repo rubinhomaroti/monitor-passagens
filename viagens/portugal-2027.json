@@ -1,0 +1,72 @@
+{
+ "at": "2026-12-15T13:09:12Z",
+ "best": {
+  "price": 10339.24,
+  "airline": "Royal Air Maroc",
+  "city": "Lisboa",
+  "stops": "escala em Casablanca",
+  "day": "2026-12-15"
+ },
+ "history": [
+  {
+   "day": "2026-10-29",
+   "price": 10790.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-11-05",
+   "price": 11422.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-11-19",
+   "price": 11428.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-11-26",
+   "price": 13452.0,
+   "airline": "British Airways + Iberia",
+   "city": "Porto"
+  },
+  {
+   "day": "2026-11-29",
+   "price": 11346.0,
+   "airline": "Iberia",
+   "city": "Porto"
+  },
+  {
+   "day": "2026-12-07",
+   "price": 10892.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-12-08",
+   "price": 10874.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-12-09",
+   "price": 11052.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-12-11",
+   "price": 10982.0,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-12-15",
+   "price": 10339.24,
+   "airline": "Royal Air Maroc",
+   "city": "Lisboa"
+  }
+ ]
+}
