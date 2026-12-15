@@ -6,6 +6,7 @@ Preços de passagens das viagens que estou acompanhando e o código dos widgets 
 
 - `viagens/<viagem>.json`: um arquivo por viagem, com o melhor preço do dia mais recente (`best`) e o histórico dos últimos 10 dias de consulta (`history`). O widget da viagem lê o arquivo pelo link raw.
 - `widgets/<viagem>/`: código do widget daquela viagem (`widget.js`, `widget.json`, `look.json`). Cada versão instalada no iPhone fica registrada num commit.
+- `ROTINA.md`: o passo que a busca diária segue para atualizar o JSON.
 - `scripts/montar_passagens.py`: monta o JSON de uma viagem a partir da aba de histórico de preços da planilha (entrada: o JSON da leitura da aba, com a chave `values`).
 
 Regras do JSON: só preços numéricos para 2 pessoas, sem linhas marcadas como estimativa; fica o menor preço de cada dia; `best` é o menor preço do dia mais recente.
