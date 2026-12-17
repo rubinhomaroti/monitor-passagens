@@ -1,19 +1,13 @@
 {
- "at": "2026-12-16T12:05:58Z",
+ "at": "2026-12-17T11:59:26Z",
  "best": {
-  "price": 11130.96,
+  "price": 11598.16,
   "airline": "British Airways",
   "city": "Lisboa",
   "stops": "escala em Londres",
-  "day": "2026-12-16"
+  "day": "2026-12-17"
  },
  "history": [
-  {
-   "day": "2026-11-05",
-   "price": 11422.0,
-   "airline": "British Airways",
-   "city": "Lisboa"
-  },
   {
    "day": "2026-11-19",
    "price": 11428.0,
@@ -65,6 +59,12 @@
   {
    "day": "2026-12-16",
    "price": 11130.96,
+   "airline": "British Airways",
+   "city": "Lisboa"
+  },
+  {
+   "day": "2026-12-17",
+   "price": 11598.16,
    "airline": "British Airways",
    "city": "Lisboa"
   }
